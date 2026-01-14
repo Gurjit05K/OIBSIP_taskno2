@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Task Manager</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>To-Do List</h1>
+            <p class="subtitle">Organize your tasks efficiently</p>
+        </header>
+
+        <div class="app-container">
+            <!-- Task Input Section -->
+            <section class="input-section">
+                <h2>Add New Task</h2>
+                <div class="input-group">
+                    <div class="form-row">
+                        <label for="taskTitle">Task Title *</label>
+                        <input type="text" id="taskTitle" placeholder="Enter task title" required>
+                        <div class="error-message" id="titleError">Please fill out this field.</div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <label for="taskDescription">Description</label>
+                        <textarea id="taskDescription" placeholder="Enter task description (optional)"></textarea>
+                    </div>
+                    
+                    <button id="addTaskBtn" class="btn-primary">
+                        <i class="fas fa-plus-circle"></i> Add Task
+                    </button>
+                </div>
+            </section>
+
+            <!-- Pending Tasks Section -->
+            <section class="tasks-section">
+                <h2><i class="fas fa-clock"></i> Pending Tasks</h2>
+                <div class="task-list" id="pendingTasks">
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <p>No pending tasks. Add a new task to get started!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Completed Tasks Section -->
+            <section class="tasks-section">
+                <h2><i class="fas fa-check-circle"></i> Completed Tasks</h2>
+                <div class="task-list" id="completedTasks">
+                    <div class="empty-state">
+                        <i class="fas fa-check"></i>
+                        <p>No completed tasks yet. Complete some tasks to see them here!</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Task Stats -->
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-label">Pending:</span>
+                <span class="stat-value" id="pendingCount">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Completed:</span>
+                <span class="stat-value" id="completedCount">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Total:</span>
+                <span class="stat-value" id="totalCount">0</span>
+            </div>
+        </div>
+
+        <footer>
+            <p class="copyright">© 2025 Gurjit Kaur To-Do WebApp</p>
+        </footer>
+    </div>
+
+    <!-- Edit Task Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Task</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <label for="editTaskTitle">Task Title *</label>
+                    <input type="text" id="editTaskTitle" required>
+                    <div class="error-message" id="editTitleError">Please fill out this field.</div>
+                </div>
+                <div class="form-row">
+                    <label for="editTaskDescription">Description</label>
+                    <textarea id="editTaskDescription"></textarea>
+                </div>
+                <input type="hidden" id="editTaskId">
+                <div class="modal-actions">
+                    <button id="saveEditBtn" class="btn-primary">Save Changes</button>
+                    <button id="cancelEditBtn" class="btn-secondary">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
